@@ -393,6 +393,10 @@ func main() {
 		}
 	}
 
+	if err := reader.Err(); err != nil {
+		log.Fatal(err)
+	}
+
 	// recurse map heights for each corner
 	for _, c := range corners {
 		mapHeights(c, 0, &map[*Node]bool{})
